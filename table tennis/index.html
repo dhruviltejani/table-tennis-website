@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Table Tennis Scoreboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="glass" id="navbar">
+  <div class="title">Table Tennis Scoreboard</div>
+  <div class="menu">
+    <button id="darkModeBtn" onclick="toggleDarkMode()">Dark Mode</button>
+    <a onclick="toggleMatches()">Matches</a>
+    <a onclick="openAdminModal()">Admin Login</a>
+  </div>
+</nav>
+
+<!-- USER VIEW -->
+<div id="userView">
+  <div class="container glass" id="leaderboardSection">
+
+    <h2>Leaderboard Ranking 🏆</h2>
+
+    <table class="glass">
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Player</th>
+          <th>Matches</th>
+          <th>Wins</th>
+          <th>Loss</th>
+          <th>Win %</th>
+        </tr>
+      </thead>
+      <tbody id="leaderboardTable"></tbody>
+    </table>
+
+    <br><hr><br>
+
+    <!-- Matches -->
+    <div id="matchesSection" style="display:none;">
+      <h2>Table Tennis Matches</h2>
+      <div id="gamesContainer"></div>
+      <p id="noGamesMsg" style="display:none;">No matches yet.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div id="adminDashboard" class="glass">
+  <div class="container glass">
+
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h1>Admin Dashboard</h1>
+      <button onclick="adminLogout()" class="delete-btn">Logout</button>
+    </div>
+
+    <hr>
+
+    <h2>Add User</h2>
+    <input id="userName" placeholder="Enter user name" class="glass">
+    <button class="primary" onclick="addUser()">Add User</button>
+
+    <hr>
+
+    <h2>Create Match</h2>
+    <label>Player 1</label>
+    <select id="player1Select" class="glass"></select>
+    <input id="score1" type="number" placeholder="Score" class="glass">
+
+    <label>Player 2</label>
+    <select id="player2Select" class="glass"></select>
+    <input id="score2" type="number" placeholder="Score" class="glass">
+
+    <button class="primary" onclick="addGame()">Add Game</button>
+
+    <hr>
+
+    <h2>Users</h2>
+    <table class="glass">
+      <thead><tr><th>Name</th><th>Delete</th></tr></thead>
+      <tbody id="userTable"></tbody>
+    </table>
+
+    <hr>
+
+    <h2>Matches</h2>
+    <table class="glass">
+      <thead>
+        <tr>
+          <th>#</th><th>P1</th><th>S1</th>
+          <th>P2</th><th>S2</th><th>Winner</th><th>X</th>
+        </tr>
+      </thead>
+      <tbody id="adminGameTable"></tbody>
+    </table>
+
+  </div>
+</div>
+
+<!-- LOGIN POPUP -->
+<div id="adminModal">
+  <div class="modal-box">
+    <span class="modal-close" onclick="closeAdminModal()">✖</span>
+    <h3>Admin Login</h3>
+    <input type="password" id="adminPass" placeholder="Enter password">
+    <button class="primary" onclick="adminLogin()">Login</button>
+    <p id="loginMsg" style="color:#ff7777;"></p>
+  </div>
+</div>
+
+<script type="module" src="main.js"></script>
+
+</body>
+</html>
